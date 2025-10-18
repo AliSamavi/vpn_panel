@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}جزئیات سرور: {{ server.name }}{% endblock %}
+{% block page_title %}ویرایش سرور: {{ server.name }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <form action="/admin/server/{{ server.id }}/update" method="post">
+        <div class="form-group">
+            <label for="name">نام سرور:</label>
+            <input type="text" id="name" name="name" value="{{ server.name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="ip">آدرس IP:</label>
+            <input type="text" id="ip" name="ip" value="{{ server.ip }}" required>
+        </div>
+        <div class="form-group">
+            <label for="country">کشور (کد دو حرفی):</label>
+            <input type="text" id="country" name="country" value="{{ server.country or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="location">موقعیت:</label>
+            <input type="text" id="location" name="location" value="{{ server.location or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="is_active">وضعیت:</label>
+            <select id="is_active" name="is_active">
+                <option value="true" {% if server.is_active %}selected{% endif %}>فعال</option>
+                <option value="false" {% if not server.is_active %}selected{% endif %}>غیرفعال</option>
+            </select>
+        </div>
+        <button type="submit">ذخیره تغییرات</button>
+    </form>
+
+    <hr>
+
+    <h3>کانفیگ‌های سرور</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>نوع</th>
+                <th>متن کانفیگ (بخشی)</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for config in configs %}
+            <tr>
+                <td>{{ config.type }}</td>
+                <td>{{ config.config_text[:50] }}...</td>
+                <td>
+                    <form action="/admin/config/{{ config.id }}/delete" method="post" style="display:inline;">
+                        <button type="submit" class="delete-btn">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" style="text-align:center;">هیچ کانفیگی برای این سرور یافت نشد.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="delete-zone">
+        <h3>حذف سرور</h3>
+        <p>با حذف سرور، تمام کانفیگ‌های مرتبط با آن نیز برای همیشه پاک خواهند شد. این عمل غیرقابل بازگشت است.</p>
+        <form action="/admin/server/{{ server.id }}/delete" method="post"
+            onsubmit="return confirm('آیا از حذف این سرور و تمام کانفیگ‌های آن مطمئن هستید؟');">
+            <button type="submit" class="delete-btn-main">حذف کامل این سرور</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

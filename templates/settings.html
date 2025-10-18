@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}تنظیمات{% endblock %}
+{% block page_title %}تنظیمات{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/admin/settings" method="post">
+        <div class="form-group">
+            <label>روش‌های اتصال:</label>
+            <div style="margin-bottom: 10px;">
+                <input type="checkbox" id="auto_method" name="connection_method" value="auto" {% if 'auto' in connection_methods_list %}checked{% endif %} onchange="toggleAutoPriority()">
+                <label for="auto_method" style="display: inline-block; margin-right: 5px;">Auto</label>
+            </div>
+            <div id="auto_priority_div" style="display: {% if 'auto' in connection_methods_list %}block{% else %}none{% endif %}; margin-top: 10px; padding-right: 20px; margin-bottom: 15px;">
+                <label for="auto_connection_priority">اولویت در حالت خودکار:</label>
+                <select id="auto_connection_priority" name="auto_connection_priority">
+                    <option value="direct_stunnel_first" {% if auto_connection_priority == 'direct_stunnel_first' %}selected{% endif %}>OpenVPN</option>
+                    <option value="v2ray_first" {% if auto_connection_priority == 'v2ray_first' %}selected{% endif %}>V2Ray</option>
+                </select>
+            </div>
+            <div>
+                <input type="checkbox" id="direct_method" name="connection_method" value="direct" {% if 'direct' in connection_methods_list %}checked{% endif %}>
+                <label for="direct_method" style="display: inline-block; margin-right: 5px;">OpenVPN Direct</label>
+            </div>
+            <div>
+                <input type="checkbox" id="stunnel_method" name="connection_method" value="stunnel" {% if 'stunnel' in connection_methods_list %}checked{% endif %}>
+                <label for="stunnel_method" style="display: inline-block; margin-right: 5px;">OpenVPN Stunnel</label>
+            </div>
+            <div>
+                <input type="checkbox" id="v2ray_method" name="connection_method" value="v2ray" {% if 'v2ray' in connection_methods_list %}checked{% endif %}>
+                <label for="v2ray_method" style="display: inline-block; margin-right: 5px;">V2Ray</label>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="form-group">
+            <label for="instagram_url">لینک اینستاگرام:</label>
+            <input type="text" id="instagram_url" name="instagram_url" value="{{ instagram_url or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="twitter_url">لینک توییتر:</label>
+            <input type="text" id="twitter_url" name="twitter_url" value="{{ twitter_url or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="telegram_url">لینک تلگرام:</label>
+            <input type="text" id="telegram_url" name="telegram_url" value="{{ telegram_url or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="website_url">لینک سایت:</label>
+            <input type="text" id="website_url" name="website_url" value="{{ website_url or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="renewal_url">لینک تمدید:</label>
+            <input type="text" id="renewal_url" name="renewal_url" value="{{ renewal_url or '' }}">
+        </div>
+
+        <hr>
+
+        <p style="text-align: right; margin-bottom: 1.5rem; font-size: 0.9em; color: var(--text-color);">برای فعال‌سازی ورود کاربران از طریق IBSng، آدرس API آن را وارد کنید. در غیر این صورت، آن را خالی بگذارید.</p>
+        <div class="form-group">
+            <label for="ibsng_api_url">آدرس IBSng:</label>
+            <input type="text" id="ibsng_api_url" name="ibsng_api_url" value="{{ ibsng_api_url or '' }}" placeholder="e.g., https://example.com">
+        </div>
+
+        <hr>
+        <p style="text-align: right; margin-bottom: 1.5rem; font-size: 0.9em; color: var(--text-color);">
+            ورژن فعلی اپلیکیشن را وارد کنید (مثلا: 1.0.0). اگر ورژن ارسالی از سمت اپ با این ورژن یکی نباشد، اپ پیام آپدیت دریافت می‌کند.
+        </p>
+        <div class="form-group">
+            <label for="app_version">آخرین ورژن اپلیکیشن:</label>
+            <input type="text" id="app_version" name="app_version" value="{{ app_version or '' }}" placeholder="e.g., 1.0.0">
+        </div>
+
+        <button type="submit">ذخیره تغییرات</button>
+    </form>
+</div>
+
+<script>
+function toggleAutoPriority() {
+    var autoCheckbox = document.getElementById('auto_method');
+    var priorityDiv = document.getElementById('auto_priority_div');
+    if (autoCheckbox.checked) {
+        priorityDiv.style.display = 'block';
+    } else {
+        priorityDiv.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

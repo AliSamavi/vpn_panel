@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}پنل مدیریت VPN{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css" />
+</head>
+<body>
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-halved"></i>
+                <h3>VPN Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/admin/" class="nav-link {% if request.url.path == '/admin/' %}active{% endif %}">
+                    <i class="fas fa-tachometer-alt fa-fw"></i><span>داشبورد</span>
+                </a>
+                <a href="/admin/add-server" class="nav-link {% if request.url.path.startswith('/admin/add-server') or request.url.path.startswith('/admin/server/') %}active{% endif %}">
+                    <i class="fas fa-server fa-fw"></i><span>مدیریت سرورها</span>
+                </a>
+                <a href="/admin/send-notification" class="nav-link {% if request.url.path == '/admin/send-notification' %}active{% endif %}">
+                    <i class="fas fa-paper-plane fa-fw"></i><span>ارسال نوتیفیکیشن</span>
+                </a>
+                <a href="/admin/settings" class="nav-link {% if request.url.path == '/admin/settings' %}active{% endif %}">
+                    <i class="fas fa-cog fa-fw"></i><span>تنظیمات</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                 <a href="/admin/logout" class="logout-btn">
+                     <i class="fas fa-sign-out-alt fa-fw"></i><span>خروج</span>
+                 </a>
+            </div>
+        </aside>
+        <main class="content">
+             <header class="content-header">
+                <h1>{% block page_title %}{% endblock %}</h1>
+                <div class="header-actions">
+                    <p>خوش آمدید، ادمین</p>
+                </div>
+            </header>
+            <div class="content-body">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

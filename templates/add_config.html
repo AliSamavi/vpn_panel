@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}افزودن کانفیگ{% endblock %}
+{% block page_title %}افزودن کانفیگ برای سرور: {{ server_name }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/admin/server/{{ server_id }}/add-config" method="post">
+        <div class="form-group">
+            <label for="type">نوع کانفیگ:</label>
+            <select id="type" name="type" required>
+                <option value="openvpn_direct">OpenVPN Direct</option>
+                <option value="openvpn_stunnel">OpenVPN over Stunnel</option>
+		<option value="v2ray">V2Ray</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="config_text">متن کانفیگ:</label>
+            <textarea id="config_text" name="config_text" rows="10" required></textarea>
+        </div>
+        <button type="submit">افزودن کانفیگ</button>
+    </form>
+</div>
+{% endblock %}
